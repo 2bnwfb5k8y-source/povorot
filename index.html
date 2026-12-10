@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Велосервис «Поворот»</title>
+<style>
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #333; background: #f2f2f2; line-height: 1.5; }
+header { background: #344b3b; color: white; text-align: center; padding: 18px 10px; }
+header h1 { margin: 0 0 10px; font-size: 30px; }
+nav a { display: inline-block; color: white; text-decoration: none; padding: 6px 12px; }
+nav a:hover { text-decoration: underline; }
+main { max-width: 920px; margin: 20px auto; padding: 0 15px; }
+section { background: white; padding: 24px; margin-bottom: 18px; border: 1px solid #d6d6d6; }
+h2 { color: #344b3b; margin-top: 0; font-size: 25px; }
+.hero { display: flex; gap: 22px; align-items: center; }
+.hero-text { flex: 1; }
+.hero-picture { width: 35%; min-width: 180px; }
+.hero-picture svg, .hero-picture img { width: 100%; height: auto; display: block; }
+.hero-picture img[hidden] { display: none; }
+.button, button { background: #426348; color: white; padding: 10px 18px; border: 0; border-radius: 3px; cursor: pointer; display: inline-block; text-decoration: none; font-size: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+figure { margin: 0; border: 1px solid #d6d6d6; text-align: center; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { padding: 8px; background: #f5f5f5; }
+label { display: block; margin-top: 12px; }
+input, textarea { width: 100%; max-width: 500px; padding: 9px; font: inherit; border: 1px solid #aaa; border-radius: 3px; }
+form button { display: block; margin-top: 12px; }
+#result { color: #344b3b; min-height: 24px; }
+#result.error { color: #b32020; }
+footer { background: #344b3b; color: white; text-align: center; padding: 18px 10px; }
+footer a { color: white; }
+.social { display: inline-flex; gap: 15px; align-items: center; }
+.social a { display: inline-flex; gap: 6px; align-items: center; }
+.social svg { width: 24px; height: 24px; }
+@media (max-width: 650px) {
+  .hero { display: block; }
+  .hero-picture { width: 100%; max-width: 280px; margin: 18px auto 0; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  section { padding: 16px; }
+  nav a { padding: 5px 8px; }
+}
+@media (max-width: 360px) { .gallery { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Велосервис «Поворот»</h1>
+  <nav>
+    <a href="#home">Главная</a>
+    <a href="#services">Услуги</a>
+    <a href="#gallery">Галерея</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+<main>
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h2>Ремонт и обслуживание велосипедов</h2>
+      <p>«Поворот» — небольшой учебный проект веломастерской в Санкт-Петербурге. Идея мастерской проста: помочь владельцам велосипедов подготовить транспорт к сезону, устранить неисправности и продлить срок службы деталей.</p>
+      <p>Мы предлагаем диагностику, настройку тормозов и переключателей, замену камер и обслуживание цепи. Перед ремонтом обсуждаем список необходимых работ, чтобы клиент понимал, за что он платит.</p>
+      <a class="button" href="#contacts">Связаться с нами</a>
+    </div>
+    <div class="hero-picture">
+      <!-- Для выполнения требования об оригинальном фото положите рядом с index.html собственное фото велосипеда с именем photo.jpg. -->
+      <img src="photo.jpg" alt="Собственное фото велосипеда" onerror="this.hidden=true; document.getElementById('bike-drawing').style.display='block';" onload="document.getElementById('bike-drawing').style.display='none';">
+      <svg id="bike-drawing" viewBox="0 0 320 210" role="img" aria-label="Рисунок велосипеда" xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <rect width="320" height="210" fill="#e2e8df"/>
+        <g fill="none" stroke="#444" stroke-width="5"><circle cx="70" cy="150" r="44"/><circle cx="246" cy="150" r="44"/></g>
+        <g fill="none" stroke="#426348" stroke-width="6" stroke-linejoin="round"><path d="M70 150 L123 72 L160 150 Z M123 72 L220 84 L160 150 M220 84 L246 150 M220 84 L210 57"/></g>
+        <g fill="none" stroke="#333" stroke-width="5" stroke-linecap="round"><path d="M123 72 L112 53 M97 53 L128 53 M210 57 L232 57 L237 48 M160 150 L177 163 L190 163"/><circle cx="160" cy="150" r="12"/></g>
+      </svg>
+    </div>
+  </section>
+  <section id="services">
+    <h2>Наши услуги</h2>
+    <p>Примерный перечень работ для городских и горных велосипедов:</p>
+    <ul>
+      <li>Диагностика состояния велосипеда.</li>
+      <li>Настройка тормозов и переключателей скоростей.</li>
+      <li>Замена камеры, покрышки и устранение проколов.</li>
+      <li>Чистка и смазка цепи, подготовка к новому сезону.</li>
+    </ul>
+  </section>
+  <section id="gallery">
+    <h2>Галерея</h2>
+    <div class="gallery">
+      <figure>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Иллюстрация колеса"><rect width="240" height="160" fill="#e1e6e0"/><circle cx="120" cy="80" r="58" fill="none" stroke="#424242" stroke-width="10"/><circle cx="120" cy="80" r="46" fill="none" stroke="#888" stroke-width="2"/><g stroke="#888" stroke-width="2"><path d="M120 34v92M74 80h92M88 48l64 64M88 112l64-64"/></g><circle cx="120" cy="80" r="8" fill="#426348"/></svg>
+        <figcaption>Ремонт колёс</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Иллюстрация цепной передачи"><rect width="240" height="160" fill="#e8e4da"/><path d="M65 47 L177 57 A23 23 0 0 1 177 103 L65 113 A33 33 0 0 1 65 47Z" fill="none" stroke="#555" stroke-width="7" stroke-dasharray="5 3"/><g fill="#a4ada3" stroke="#444" stroke-width="4"><circle cx="65" cy="80" r="29"/><circle cx="177" cy="80" r="20"/></g><g stroke="#666" stroke-width="4"><path d="M65 51v58M36 80h58M177 60v40M157 80h40"/></g><circle cx="65" cy="80" r="7" fill="#426348"/><circle cx="177" cy="80" r="6" fill="#426348"/></svg>
+        <figcaption>Обслуживание цепи</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Иллюстрация инструментов"><rect width="240" height="160" fill="#dfe7df"/><g transform="rotate(-35 80 80)"><rect x="72" y="42" width="16" height="100" rx="6" fill="#777"/><path d="M55 32 L55 49 Q80 73 105 49 V32 L94 32 L94 44 Q80 53 66 44 V32Z" fill="#555"/></g><g transform="rotate(35 160 80)"><rect x="156" y="25" width="8" height="80" fill="#777"/><rect x="148" y="90" width="24" height="50" rx="5" fill="#426348"/><path d="M156 25h8l-1-8h-6z" fill="#555"/></g></svg>
+        <figcaption>Настройка деталей</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="contacts">
+    <h2>Контакты</h2>
+    <p>Санкт-Петербург. Сайт является учебным макетом, контакты демонстрационные.</p>
+    <p>Телефон: <a href="tel:+79991234567">+7 (999) 123-45-67</a><br>Email: <a id="email-link" href="mailto:example@example.com">example@example.com</a></p>
+    <h3>Форма обратной связи</h3>
+    <form id="feedback" novalidate>
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+      <label for="message">Сообщение</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+      <button type="submit">Подготовить сообщение</button>
+      <p id="result" role="status" aria-live="polite"></p>
+    </form>
+    <p><small>После проверки полей можно открыть письмо в почтовой программе. На сервер данные не передаются.</small></p>
+  </section>
+</main>
+<footer>
+  <p>© 2026 Велосервис «Поворот»</p>
+  <p><a href="tel:+79991234567">+7 (999) 123-45-67</a> | <a href="mailto:example@example.com">example@example.com</a></p>
+  <div class="social">
+    <a href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 18C6.5 18 2.8 13.5 2.6 6h3.3c.1 5.5 2.5 7.8 4.4 8.3V6h3.1v4.8c1.9-.2 3.9-2.4 4.6-4.8h3c-.5 3-2.6 5.2-4.1 6.1 1.5.7 3.9 2.6 4.8 5.9h-3.4c-.7-2.2-2.5-3.9-4.9-4.1V18z"/></svg>ВКонтакте</a>
+    <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 10L22 2 18 22 11 16 7 20 8 13 19 5 6 12Z"/></svg>Telegram</a>
+  </div>
+</footer>
+<script>
+var form = document.getElementById('feedback');
+var result = document.getElementById('result');
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+  var name = document.getElementById('name').value.trim();
+  var email = document.getElementById('email');
+  var message = document.getElementById('message').value.trim();
+  result.className = 'error';
+  if (!name || !message) {
+    result.textContent = 'Заполните имя и сообщение.';
+  } else if (!email.value.includes('@') || !email.validity.valid) {
+    result.textContent = 'Введите правильный email (например, name@mail.ru).';
+  } else {
+    result.className = '';
+    result.textContent = 'Поля заполнены правильно. ';
+    var link = document.createElement('a');
+    link.href = document.getElementById('email-link').getAttribute('href') + '?subject=' + encodeURIComponent('Вопрос веломастерской') + '&body=' + encodeURIComponent('Имя: ' + name + '\nEmail: ' + email.value + '\n' + message);
+    link.textContent = 'Открыть черновик письма';
+    result.appendChild(link);
+  }
+});
+</script>
+</body>
+</html>
